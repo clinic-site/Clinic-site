@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ולדיסלב יסין | רפואה סינית ודיקור בשיטת ד"ר טאן — ראש העין</title>
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --surface: #ffffff;
+      --ink: #1b2821;
+      --muted: #4f6156;
+      --accent: #2c5e45;
+      --accent-dark: #1f4532;
+      --border: #d8e1da;
+      --soft: #e9f0ea;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(244, 246, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; }
+    .btn {
+      display: inline-block; border: 0; border-radius: 10px;
+      padding: 10px 16px; font-weight: 600; cursor: pointer;
+      background: var(--accent); color: #fff; font-size: 0.95rem;
+    }
+    .btn:hover { background: var(--accent-dark); text-decoration: none; }
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #172b21 0%, #244736 60%, #345c47 100%);
+      color: #fff; padding: 64px 0;
+    }
+    .hero-bamboo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.35; pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 680px; }
+    .badge {
+      display: inline-block; background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 4.5vw, 2.6rem); line-height: 1.2; }
+    h2 { margin: 0 0 14px; font-size: 1.5rem; }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .hero p { margin: 0 0 22px; color: #e7f0ea; font-size: 1.04rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    section { padding: 44px 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .muted { color: var(--muted); }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .art-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .art-card svg { width: 100%; height: 150px; display: block; }
+    .art-caption { padding: 10px 12px; font-size: 0.9rem; color: var(--muted); }
+
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .slot {
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    }
+    .slot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 9px;
+      border: 1px solid var(--border); font: inherit; background: #fff;
+    }
+    .status {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: var(--soft); border: 1px solid #c5d8c8; display: none;
+    }
+
+    .map-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .map-canvas {
+      position: relative; margin-top: 14px; border-radius: 12px;
+      overflow: hidden; border: 1px solid var(--border); background: #eaf1ec;
+    }
+    .map-canvas svg { width: 100%; height: 240px; display: block; }
+    .map-pin-info {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin-top: 12px;
+    }
+    .copy-note { font-size: 0.88rem; color: var(--accent-dark); min-height: 1.3em; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .disclaimer {
+      margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+      background: #fff8eb; border: 1px solid #ead8b1; color: #5b4920;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">ולדיסלב יסין — רפואה סינית</a>
+      <nav class="nav-links">
+        <a href="#about">אודות</a>
+        <a href="#treatments">טיפולים</a>
+        <a href="#booking">יומן ותור</a>
+        <a href="#location">מפה והגעה</a>
+      </nav>
+      <a class="btn" href="#booking">קביעת תור</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-bamboo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="1200" height="600" fill="#182e23" />
+      <g stroke="#7db393" stroke-width="14" stroke-linecap="round" opacity="0.55">
+        <line x1="140" y1="0" x2="140" y2="600" />
+        <line x1="270" y1="0" x2="270" y2="600" />
+        <line x1="940" y1="0" x2="940" y2="600" />
+        <line x1="1060" y1="0" x2="1060" y2="600" />
+      </g>
+      <g stroke="#b7dec6" stroke-width="4" opacity="0.7">
+        <line x1="120" y1="130" x2="160" y2="130" />
+        <line x1="120" y1="340" x2="160" y2="340" />
+        <line x1="250" y1="220" x2="290" y2="220" />
+        <line x1="920" y1="170" x2="960" y2="170" />
+        <line x1="1040" y1="390" x2="1080" y2="390" />
+      </g>
+      <g fill="#8ec4a4" opacity="0.6">
+        <ellipse cx="185" cy="120" rx="44" ry="11" transform="rotate(-24 185 120)" />
+        <ellipse cx="95" cy="330" rx="40" ry="10" transform="rotate(22 95 330)" />
+        <ellipse cx="990" cy="160" rx="46" ry="11" transform="rotate(-18 990 160)" />
+        <ellipse cx="1015" cy="380" rx="42" ry="10" transform="rotate(25 1015 380)" />
+      </g>
+    </svg>
+
+    <div class="container hero-inner">
+      <span class="badge">מכללת רידמן • 4 שנות לימוד • ראש העין</span>
+      <h1>דיקור סיני וטיפול בכאב אורטופדי</h1>
+      <p>
+        ולדיסלב יסין — מטפל ברפואה סינית מסורתית ודיקור בשיטת ד"ר טאן.
+        התמחות בכאבי ברכיים, גב תחתון ובעיות אורטופדיות.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#booking">בחירת מועד בקליניקה</a>
+        <a class="btn btn-outline" style="color:#fff;border-color:#fff;" href="#location">הרברט סמואל 6, ראש העין</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>אודות הקליניקה</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>הכשרה וגישה</h3>
+          <p class="muted">
+            בוגר 4 שנות לימודי רפואה סינית במכללת רידמן. משלב דיקור בשיטת ד"ר טאן,
+            רפואה סינית מסורתית, צמחי מרפא, ייעוץ תזונתי וטווינא.
+          </p>
+        </div>
+        <div class="card">
+          <h3>שעות קבלה</h3>
+          <p class="muted">
+            <strong>ימי שני וחמישי:</strong> 09:00–14:00<br />
+            <strong>כתובת:</strong> הרברט סמואל 6, ראש העין
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="treatments">
+    <div class="container">
+      <h2>תחומי טיפול</h2>
+      <div class="grid-4">
+        <div class="card"><h3>דיקור סיני וד"ר טאן</h3><p class="muted">הקלה ממוקדת בכאבי ברכיים, גב תחתון, כתפיים ומפרקים.</p></div>
+        <div class="card"><h3>צמחי מרפא</h3><p class="muted">התאמת פורמולות לתמיכה בתהליכי החלמה ואיזון מערכתי.</p></div>
+        <div class="card"><h3>תזונה סינית</h3><p class="muted">הנחיות תזונתיות פשוטות להפחתת עומס דלקתי וחיזוק.</p></div>
+        <div class="card"><h3>טווינא</h3><p class="muted">עבודה ידנית משלימה לשחרור רקמות ושיפור טווחי תנועה.</p></div>
+      </div>
+
+      <div class="gallery" style="margin-top:16px;">
+        <div class="art-card">
+          <svg viewBox="0 0 400 180" aria-hidden="true">
+            <rect width="400" height="180" fill="#e6efe8" />
+            <circle cx="200" cy="90" r="56" fill="#2c5e45" opacity="0.14" />
+            <path d="M90 135 Q200 45 310 135" fill="none" stroke="#2c5e45" stroke-width="3" />
+            <circle cx="145" cy="98" r="6" fill="#2c5e45" />
+            <circle cx="200" cy="72" r="7" fill="#2c5e45" />
+            <circle cx="255" cy="98" r="6" fill="#2c5e45" />
+          </svg>
+          <div class="art-caption">איזון מרידיאנים ודיקור ממוקד</div>
+        </div>
+        <div class="art-card">
+          <svg viewBox="0 0 400 180" aria-hidden="true">
+            <rect width="400" height="180" fill="#e4ede6" />
+            <g stroke="#3e7357" stroke-width="10" stroke-linecap="round">
+              <line x1="120" y1="180" x2="120" y2="25" />
+              <line x1="200" y1="180" x2="200" y2="15" />
+              <line x1="280" y1="180" x2="280" y2="40" />
+            </g>
+            <g fill="#5b9676">
+              <ellipse cx="155" cy="75" rx="28" ry="8" transform="rotate(-22 155 75)" />
+              <ellipse cx="235" cy="60" rx="30" ry="8" transform="rotate(20 235 60)" />
+              <ellipse cx="245" cy="115" rx="26" ry="7" transform="rotate(-15 245 115)" />
+            </g>
+          </svg>
+          <div class="art-caption">אווירת במבוק שקטה בקליניקה</div>
+        </div>
+        <div class="art-card">
+          <svg viewBox="0 0 400 180" aria-hidden="true">
+            <rect width="400" height="180" fill="#eef3ee" />
+            <rect x="65" y="45" width="270" height="90" rx="18" fill="#fff" stroke="#b9cbbd" />
+            <path d="M105 115 C155 60, 245 125, 295 65" fill="none" stroke="#2c5e45" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <div class="art-caption">שיקום טווחי תנועה וגב תחתון</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="container">
+      <h2>יומן ובקשת תור (שני וחמישי, 09:00–14:00)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <label for="daySelect">בחירת יום</label>
+          <select id="daySelect">
+            <option value="יום שני">יום שני</option>
+            <option value="יום חמישי">יום חמישי</option>
+          </select>
+          <label>בחירת שעה</label>
+          <div class="slots" id="slotsContainer"></div>
+          <p class="muted" style="margin-top:12px;font-size:0.88rem;">
+            * יומן מקומי ללא תלות ברשת: הבקשות נשמרות בדפדפן של המכשיר הזה.
+          </p>
+        </div>
+
+        <form class="card" id="bookingForm">
+          <label for="fullName">שם מלא</label>
+          <input id="fullName" type="text" required placeholder="לדוגמה: דני כהן" />
+
+          <label for="phone">טלפון</label>
+          <input id="phone" type="tel" required placeholder="050-0000000" />
+
+          <label for="notes">תיאור קצר של הכאב / הבעיה</label>
+          <textarea id="notes" rows="3" placeholder="כאב ברכיים, גב תחתון וכו'"></textarea>
+
+          <button class="btn" type="submit" style="margin-top:14px;width:100%;">שליחת בקשת תור</button>
+          <div class="status" id="statusBox"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="container">
+      <h2>מפה והגעה לקליניקה (ללא תלות חיצונית)</h2>
+      <div class="map-card">
+        <strong>הרברט סמואל 6, ראש העין</strong>
+        <div class="map-canvas">
+          <svg viewBox="0 0 800 240" role="img" aria-label="תרשים מיקום הרברט סמואל 6 ראש העין">
+            <rect width="800" height="240" fill="#e9f0ea" />
+            <rect x="60" y="30" width="210" height="65" rx="8" fill="#dce7de" />
+            <rect x="310" y="30" width="180" height="65" rx="8" fill="#dce7de" />
+            <rect x="530" y="30" width="210" height="65" rx="8" fill="#dce7de" />
+            <rect x="60" y="135" width="210" height="75" rx="8" fill="#dce7de" />
+            <rect x="530" y="135" width="210" height="75" rx="8" fill="#dce7de" />
+            <path d="M0 115 H800" stroke="#ffffff" stroke-width="22" />
+            <path d="M290 0 V240" stroke="#ffffff" stroke-width="18" />
+            <path d="M510 0 V240" stroke="#ffffff" stroke-width="16" />
+            <text x="640" y="121" fill="#395244" font-size="14" font-family="sans-serif">רח' הרברט סמואל</text>
+            <circle cx="400" cy="115" r="14" fill="#2c5e45" />
+            <circle cx="400" cy="115" r="6" fill="#ffffff" />
+            <rect x="318" y="148" width="164" height="34" rx="8" fill="#1f4532" />
+            <text x="400" y="170" text-anchor="middle" fill="#ffffff" font-size="13" font-family="sans-serif">הרברט סמואל 6</text>
+          </svg>
+        </div>
+
+        <div class="map-pin-info">
+          <div class="actions">
+            <button class="btn btn-outline" type="button" id="copyAddrBtn">העתקת כתובת</button>
+            <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D7%94%D7%A8%D7%91%D7%A8%D7%98+%D7%A1%D7%9E%D7%95%D7%90%D7%9C+6+%D7%A8%D7%90%D7%A9+%D7%94%D7%A2%D7%99%D7%9F">קישור חיצוני ל-Maps (אופציונלי)</a>
+          </div>
+          <div class="copy-note" id="copyNote"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        הבהרה: הטיפול ברפואה סינית ודיקור הוא טיפול משלים ואינו מחליף אבחון, ייעוץ או טיפול רפואי מוסמך.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      ולדיסלב יסין • רפואה סינית ודיקור בשיטת ד"ר טאן • הרברט סמואל 6, ראש העין
+    </div>
+  </footer>
+
+  <script>
+    const HOURS = ["09:00", "10:00", "11:00", "12:00", "13:00"];
+    let selectedSlot = HOURS[0];
+
+    const slotsContainer = document.getElementById("slotsContainer");
+    const daySelect = document.getElementById("daySelect");
+    const bookingForm = document.getElementById("bookingForm");
+    const statusBox = document.getElementById("statusBox");
+
+    function renderSlots() {
+      slotsContainer.innerHTML = "";
+      HOURS.forEach((h) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot" + (h === selectedSlot ? " active" : "");
+        btn.textContent = h;
+        btn.addEventListener("click", () => {
+          selectedSlot = h;
+          renderSlots();
+        });
+        slotsContainer.appendChild(btn);
+      });
+    }
+    renderSlots();
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const day = daySelect.value;
+
+      const record = { name, phone, day, slot: selectedSlot, createdAt: new Date().toISOString() };
+      try {
+        const existing = JSON.parse(localStorage.getItem("tcm_requests") || "[]");
+        existing.push(record);
+        localStorage.setItem("tcm_requests", JSON.stringify(existing));
+      } catch (_) {}
+
+      statusBox.style.display = "block";
+      statusBox.textContent = `הבקשה נרשמה מקומית עבור ${name} (${day}, ${selectedSlot}). ניצור קשר לתיאום סופי.`;
+      bookingForm.reset();
+    });
+
+    document.getElementById("copyAddrBtn").addEventListener("click", async () => {
+      const addr = "הרברט סמואל 6, ראש העין";
+      const note = document.getElementById("copyNote");
+      try {
+        await navigator.clipboard.writeText(addr);
+        note.textContent = "הכתובת הועתקה ללוח.";
+      } catch (_) {
+        note.textContent = addr;
+      }
+    });
+  </script>
+</body>
+</html>
